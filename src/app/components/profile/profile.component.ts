@@ -4,6 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SharedService } from '../../shared.service';
 import { IconComponent } from '../icon/icon.component';
 import { GoalComponent } from '../goal/goal.component';
+import { getDonationIcon } from '../../donation.utils';
 
 @Component({
   selector: 'app-profile',
@@ -26,6 +27,7 @@ export class ProfileComponent {
     nanoAddress: ['', Validators.pattern(/^(nano_|xrb_)[13][13-9a-km-uw-z]{59}$/)],
     ghSponsors: [false],
     patreonUrl: [''],
+    donationUrl: [''],
     goalTitle: [''],
     goalAmount: [0],
     goalNanoAddress: ['', Validators.pattern(/^(nano_|xrb_)[13][13-9a-km-uw-z]{59}$/)],
@@ -44,6 +46,7 @@ export class ProfileComponent {
           nanoAddress: user.nanoAddress || '',
           ghSponsors: user.ghSponsors || false,
           patreonUrl: user.patreonUrl || '',
+          donationUrl: user.donationUrl || '',
           goalTitle: user.goalTitle || '',
           goalAmount: user.goalAmount || 0,
           goalNanoAddress: user.goalNanoAddress || '',
@@ -52,6 +55,10 @@ export class ProfileComponent {
         });
       }
     });
+  }
+
+  get donationIcon() {
+    return getDonationIcon(this.form.controls.donationUrl.value);
   }
 
   async onSubmit() {

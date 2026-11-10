@@ -495,6 +495,11 @@
                       <app-icon icon="patreon"></app-icon>
                     </a>
                     }
+                    @if (user.donationUrl) {
+                    <a target="_blank" [href]="user.donationUrl" class="btn bg-white-lt btn-icon" title="Donate">
+                      <app-icon [icon]="donationIcon(user.donationUrl)"></app-icon>
+                    </a>
+                    }
                     @if (user.ghSponsors) {
                       <a target="_blank" href="https://github.com/sponsors/{{user.githubLogin}}" class="btn bg-pink-lt btn-icon" title="Sponsor on GitHub">
                       <app-icon icon="heart"></app-icon>
@@ -545,13 +550,18 @@
           <div class="col-12 col-md-4"></div>
           <div class="col-12 col-md-4 btn-list flex-nowrap my-1">
             @if (shared.selectedUser().nanoAddress) {
-            <a href="https://nano.to/{{shared.selectedUser().nanoAddress}}" target="_blank" class="btn bg-azure-lt w-100 btn-icon" title="Donate nano">
+            <a href="https://nano.to/account/{{shared.selectedUser().nanoAddress}}" target="_blank" class="btn bg-azure-lt w-100 btn-icon" title="Donate nano">
               <app-icon icon="nano"></app-icon>
             </a>
             }
             @if (shared.selectedUser().patreonUrl) {
             <a target="_blank" [href]="shared.selectedUser().patreonUrl" class="btn bg-white-lt w-100 btn-icon" title="Become a patron">
               <app-icon icon="patreon"></app-icon>
+            </a>
+            }
+            @if (shared.selectedUser().donationUrl) {
+            <a target="_blank" [href]="shared.selectedUser().donationUrl" class="btn bg-white-lt w-100 btn-icon" title="Donate">
+              <app-icon [icon]="donationIcon(shared.selectedUser().donationUrl)"></app-icon>
             </a>
             }
             @if (shared.selectedUser().ghSponsors) {

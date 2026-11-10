@@ -285,6 +285,7 @@ export class Contributor {
         nanoAddress: profile?.nanoAddress || null,
         ghSponsors: profile?.ghSponsors || null,
         patreonUrl: profile?.patreonUrl || null,
+        donationUrl: profile?.donationUrl || null,
         goalTitle: profile?.goalTitle || null,
         goalAmount: profile?.goalAmount || null,
         goalNanoAddress: profile?.goalNanoAddress || null,
@@ -316,6 +317,7 @@ export interface ContributorWithProfile {
   nanoAddress: string | null;
   ghSponsors: boolean | null;
   patreonUrl: string | null;
+  donationUrl: string | null;
   goalTitle: string | null;
   goalAmount: number | null;
   goalNanoAddress: string | null;
@@ -390,6 +392,7 @@ export class DeveloperProfile {
         nanoAddress: profile.developer_profiles.nanoAddress,
         ghSponsors: profile.developer_profiles.ghSponsors,
         patreonUrl: profile.developer_profiles.patreonUrl,
+        donationUrl: profile.developer_profiles.donationUrl,
         goalTitle: profile.developer_profiles.goalTitle,
         goalAmount: profile.developer_profiles.goalAmount,
         goalNanoAddress: profile.developer_profiles.goalNanoAddress,
@@ -471,6 +474,7 @@ export class DeveloperProfile {
       nanoAddress: profile[0].developer_profiles.nanoAddress,
       ghSponsors: profile[0].developer_profiles.ghSponsors,
       patreonUrl: profile[0].developer_profiles.patreonUrl,
+      donationUrl: profile[0].developer_profiles.donationUrl,
       goalTitle: profile[0].developer_profiles.goalTitle,
       goalAmount: profile[0].developer_profiles.goalAmount,
       goalNanoAddress: profile[0].developer_profiles.goalNanoAddress,
@@ -550,6 +554,7 @@ export class DeveloperProfile {
       nanoAddress: profile[0].developer_profiles.nanoAddress,
       ghSponsors: profile[0].developer_profiles.ghSponsors,
       patreonUrl: profile[0].developer_profiles.patreonUrl,
+      donationUrl: profile[0].developer_profiles.donationUrl,
       goalTitle: profile[0].developer_profiles.goalTitle,
       goalAmount: profile[0].developer_profiles.goalAmount,
       goalNanoAddress: profile[0].developer_profiles.goalNanoAddress,
@@ -592,6 +597,7 @@ export class DeveloperProfile {
           nanoAddress: data.nanoAddress?.replace('@', '').trim(),
           ghSponsors: data.ghSponsors,
           patreonUrl: data.patreonUrl,
+          donationUrl: data.donationUrl,
           goalTitle: data.goalTitle,
           goalAmount: data.goalAmount,
           goalNanoAddress: data.goalNanoAddress?.replace('@', '').trim(),
@@ -637,6 +643,7 @@ export class DeveloperProfile {
           nanoAddress: data.nanoAddress?.replace('@', '').trim() || null,
           ghSponsors: data.ghSponsors || null,
           patreonUrl: data.patreonUrl || null,
+          donationUrl: data.donationUrl || null,
           goalTitle: data.goalTitle || null,
           goalAmount: data.goalAmount || null,
           goalNanoAddress: data.goalNanoAddress?.replace('@', '').trim() || null,
@@ -657,6 +664,7 @@ export interface DeveloperProfile {
   nanoAddress: string | null;
   ghSponsors: boolean | null;
   patreonUrl: string | null;
+  donationUrl: string | null;
   goalTitle: string | null;
   goalAmount: number | null;
   goalNanoAddress: string | null;
@@ -687,6 +695,7 @@ export interface DeveloperProfileInput {
   nanoAddress?: string;
   ghSponsors?: boolean;
   patreonUrl?: string;
+  donationUrl?: string;
   goalTitle?: string;
   goalAmount?: number;
   goalNanoAddress?: string;

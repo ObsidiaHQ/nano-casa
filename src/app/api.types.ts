@@ -72,6 +72,7 @@ export interface Contributor {
   nanoAddress: string | null;
   ghSponsors: boolean | null;
   patreonUrl: string | null;
+  donationUrl: string | null;
   goalTitle: string | null;
   goalAmount: number | null;
   goalNanoAddress: string | null;
@@ -96,6 +97,7 @@ export interface Profile {
   nanoAddress?: string | null;
   ghSponsors?: boolean | null;
   patreonUrl?: string | null;
+  donationUrl?: string | null;
   goalTitle?: string | null;
   goalAmount?: number | null;
   goalNanoAddress?: string | null;

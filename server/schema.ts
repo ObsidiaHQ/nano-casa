@@ -42,6 +42,7 @@ export const developerProfiles = sqliteTable('developer_profiles', {
   nanoAddress: text('nano_address'),
   ghSponsors: integer('gh_sponsors', { mode: 'boolean' }),
   patreonUrl: text('patreon_url'),
+  donationUrl: text('donation_url'),
   goalTitle: text('goal_title'),
   goalAmount: integer('goal_amount'),
   goalNanoAddress: text('goal_nano_address'),

@@ -19,6 +19,7 @@ import { GoalComponent } from '../goal/goal.component';
 import { CountUpModule } from 'ngx-countup';
 import { RouterLink } from '@angular/router';
 import { Web3Service } from '../../web3.service';
+import { getDonationIcon } from '../../donation.utils';
 
 echarts.use([BarChart, LineChart, GridComponent, CanvasRenderer, TooltipComponent, DataZoomComponent]);
 
@@ -48,6 +49,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   protected shared = inject(SharedService);
   protected web3 = inject(Web3Service);
   protected cdr = inject(ChangeDetectorRef);
+  protected donationIcon = getDonationIcon;
   reposPage: Repo[] = [];
   reposSort: 'date' | 'stars' | 'activity' = 'activity';
   reposQuery = '';
@@ -315,7 +317,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
         this.donationAmount = 1;
       }
     } else {
-      window.open(`https://nano.to/${user.nanoAddress}`, '_blank');
+      window.open(`https://nano.to/account/${user.nanoAddress}`, '_blank');
     }
   }
 

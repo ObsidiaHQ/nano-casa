@@ -15,6 +15,13 @@
       "when": 1764077160407,
       "tag": "0001_striped_proudstar",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1794337961186,
+      "tag": "0002_youthful_microchip",
+      "breakpoints": true
     }
   ]
 }
