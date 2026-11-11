@@ -19,15 +19,15 @@ export class FilterPipe implements PipeTransform {
     if (type === 'repo') {
       return [...values].filter((value: Repo) => {
         return (
-          value.fullName.toLowerCase().includes(query.toLowerCase()) ||
+          value.fullName?.toLowerCase().includes(query.toLowerCase()) ||
           value.description?.toLowerCase().includes(query.toLowerCase())
         );
       }) as Repo[];
     } else if (type === 'user') {
       return [...values].filter((value: Contributor) => {
         return (
-          value.githubLogin.toLowerCase().includes(query.toLowerCase()) ||
-          value.repos.findIndex((re) =>
+          value.githubLogin?.toLowerCase().includes(query.toLowerCase()) ||
+          value.repos?.findIndex((re) =>
             re.toLowerCase().includes(query.toLowerCase())
           ) > -1
         );
